@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Linear Search Terminal Demo</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 10px;
+        }
+
+        #terminal {
+            width: 80%;
+            height: 250px;
+            margin: 20px auto;
+            background: black;
+            color: lime;
+            text-align: left;
+            padding: 10px;
+            overflow-y: auto;
+            font-family: monospace;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Linear Search (Terminal ko‘rinishida)</h2>
+    <p>Massiv: [5, 8, 12, 20, 7, 3, 15]</p>
+
+    <input type="number" id="searchValue" placeholder="Son kiriting">
+    <button onclick="startSearch()">Qidirish</button>
+
+    <div id="terminal"></div>
+
+    <script>
+        let arr = [5, 8, 12, 20, 7, 3, 15];
+        let terminal = document.getElementById("terminal");
+
+        function print(text) {
+            terminal.innerHTML += text + "<br>";
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+        async function startSearch() {
+            terminal.innerHTML = "";
+            let value = parseInt(document.getElementById("searchValue").value);
+
+            print("Qidiruv boshlandi...");
+            await sleep(500);
+
+            for (let i = 0; i < arr.length; i++) {
+                print("Index " + i + " tekshirilmoqda: " + arr[i]);
+                await sleep(700);
+
+                if (arr[i] === value) {
+                    print("✔ Topildi! Index: " + i);
+                    return;
+                }
+            }
+
+            print("❌ Topilmadi!");
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+    </script>
+
+</body>
+</html>

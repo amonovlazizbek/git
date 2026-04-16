@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Array Memory Simulation</title>
+
+<style>
+  body {
+    font-family: Arial;
+    background: #111;
+    color: white;
+    text-align: center;
+  }
+
+  .memory {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+  }
+
+  .cell {
+    width: 60px;
+    height: 60px;
+    background: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: 0.3s;
+  }
+
+  .active {
+    background: orange;
+    transform: scale(1.2);
+  }
+
+  .filled {
+    background: green;
+  }
+
+  .terminal {
+    margin-top: 20px;
+    background: black;
+    color: lime;
+    height: 180px;
+    overflow-y: auto;
+    text-align: left;
+    padding: 10px;
+  }
+
+  button {
+    padding: 10px;
+    margin: 10px;
+  }
+</style>
+</head>
+
+<body>
+
+<h2>🧠 CPU Array Memory Simulation</h2>
+
+<button onclick="add()">Add (oxiriga qo‘shish)</button>
+
+<div class="memory" id="memory"></div>
+
+<div class="terminal" id="terminal"></div>
+
+<script>
+let array = [1, 2, 4, 68, 99];
+let memory = document.getElementById("memory");
+let terminal = document.getElementById("terminal");
+
+function log(msg){
+  terminal.innerHTML += msg + "<br>";
+  terminal.scrollTop = terminal.scrollHeight;
+}
+
+// memory render
+function render(){
+  memory.innerHTML = "";
+
+  array.forEach((val, i) => {
+    let div = document.createElement("div");
+    div.className = "cell filled";
+    div.innerText = val;
+    div.id = "cell-" + i;
+    memory.appendChild(div);
+  });
+}
+
+// CPU scanning animation
+async function scanMemory(){
+  log("CPU: xotirani tekshirish boshlandi...");
+
+  for(let i = 0; i < array.length; i++){
+    let cell = document.getElementById("cell-" + i);
+
+    log("CPU: index " + i + " tekshirilmoqda...");
+
+    cell.classList.add("active");
+    await new Promise(r => setTimeout(r, 600));
+
+    cell.classList.remove("active");
+  }
+
+  log("CPU: bo‘sh joy topildi (oxiriga qo‘shish mumkin)");
+}
+
+// add function
+async function add(){
+  await scanMemory();
+
+  let newValue = Math.floor(Math.random() * 100);
+
+  array.push(newValue);
+  log("ADD: oxiriga qo‘shildi → " + newValue);
+
+  render();
+}
+render();
+</script>
+
+</body>
+</html>
